@@ -1,0 +1,34 @@
+/* GSAP owns these transforms when the engine is loaded; otherwise the
+   original CSS keyframes remain as a resilient no-network fallback. */
+html.gsap-active .hero-orb-a,
+html.gsap-active .hero-orb-b,
+html.gsap-active .hero-orb-c {
+  animation: none !important;
+}
+
+html.gsap-active .download-hero-visual .launcher-ring {
+  animation: none !important;
+}
+
+html.gsap-active .download-hero-visual .launcher-window {
+  will-change: transform;
+}
+
+html.gsap-active .catalog-console-orbit,
+html.gsap-active .catalog-console-symbol,
+html.gsap-active .hero-orb,
+html.gsap-active .spotlight-frame,
+html.gsap-active .download-floating-tag {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.gsap-active *,
+  html.gsap-active *::before,
+  html.gsap-active *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

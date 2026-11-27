@@ -1,0 +1,76 @@
+/* Rayler Control visual language: graphite surfaces, high-contrast lime accent. */
+:root {
+  --bg:#0a0b0e; --bg-soft:#101216; --panel:#12141a; --panel-2:#171a21; --panel-3:#1e222b;
+  --line:rgba(207,220,198,.105); --line-strong:rgba(207,220,198,.19);
+  --text:#eef1e8; --muted:#a0a89a; --faint:#697267;
+  --accent:#c8f169; --accent-strong:#a9d94a; --accent-soft:rgba(200,241,105,.09);
+  --cyan:#8ed6e7; --green:#c8f169; --amber:#e7bd7a; --red:#ed929d;
+  --surface-soft:var(--panel-2); --border:var(--line); --chip-color:var(--accent);
+  --option-color:var(--accent); --game-color:var(--accent-strong); --hero-accent:var(--accent-strong);
+}
+::selection{background:rgba(200,241,105,.28);color:#fff}
+body:before{background:radial-gradient(ellipse at 14% 8%,rgba(200,241,105,.07),transparent 34%),radial-gradient(ellipse at 88% 24%,rgba(81,112,54,.07),transparent 30%),linear-gradient(145deg,#090a0c,#0d1012 55%,#090a0c)}
+body:after{opacity:.2;background-image:linear-gradient(rgba(190,210,168,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(190,210,168,.055) 1px,transparent 1px),radial-gradient(rgba(205,216,186,.3) .5px,transparent .8px)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:rgba(200,241,105,.82)}
+.eyebrow,.eyebrow-mark{color:var(--accent)}
+.eyebrow-mark{background:var(--accent);box-shadow:0 0 15px rgba(200,241,105,.45)}
+.btn-primary,.nova-register-btn{color:#12170b!important;background:linear-gradient(135deg,#d6f68d,#c8f169)!important;box-shadow:0 8px 26px rgba(161,207,79,.16)!important}
+.btn-primary:hover:not(:disabled),.nova-register-btn:hover{background:linear-gradient(135deg,#e0f9a5,#d0f47d)!important;box-shadow:0 12px 30px rgba(161,207,79,.22)!important}
+.btn-outline:hover:not(:disabled),.icon-button:hover,.language-switch:hover{border-color:rgba(200,241,105,.35)!important;background:rgba(200,241,105,.08)!important;color:#e7f6ca!important}
+.nav-clean a.nav-current{color:#e2f3c1!important;background:rgba(200,241,105,.09)!important;border-color:rgba(200,241,105,.22)!important;box-shadow:inset 0 0 18px rgba(200,241,105,.035)!important}
+.nav-clean a.nav-current svg{color:var(--accent)!important}
+.nav-avatar{background:linear-gradient(135deg,#d5f58d,#9ecb48)!important;color:#11160c!important}
+.nav-register-btn{color:#11160c!important}
+.nav-account-btn:hover{border-color:rgba(200,241,105,.4)!important}
+.admin-fab{border-color:rgba(200,241,105,.4)!important;background:linear-gradient(140deg,#c8f169,#749b35 78%)!important;color:#11170a!important;box-shadow:0 14px 34px rgba(118,157,50,.3)!important}
+.admin-fab-tip{border-color:rgba(200,241,105,.28)!important;color:#e3f5be!important}
+.stat-card:after{background:radial-gradient(circle,rgba(200,241,105,.13),transparent 70%)!important}
+.stat-card>svg,.stat-card .stat-icon{border-color:rgba(200,241,105,.19)!important;background:rgba(200,241,105,.08)!important;color:#d5f68a!important}
+.mini-product-icon{color:#d8f49a!important}
+.nova-admin-workspace .nova-side-nav a.router-link-active,.nova-admin-workspace .nova-side-nav a:hover{border-color:rgba(200,241,105,.22)!important;background:rgba(200,241,105,.08)!important;color:#e1f4bd!important}
+.nova-admin-workspace .nova-side-nav a.router-link-active svg{color:var(--accent)!important}
+.nova-online.admin i{background:var(--accent)!important;box-shadow:0 0 12px rgba(200,241,105,.5)!important}
+input,textarea,select{accent-color:var(--accent)}
+.nova-public .nav-clean a:hover{color:#f0f5e8!important}
+.footer-aurora{background:radial-gradient(circle,rgba(200,241,105,.10),transparent 65%)!important}
+/* Responsive safety net. Existing page-specific layouts retain their own breakpoints. */
+*,*::before,*::after{min-width:0}
+img,video,canvas,svg{max-width:100%}
+.container{width:min(var(--max),calc(100% - 48px))}
+.site-main,.nova-work-content,.view-stack{min-width:0;max-width:100%}
+.table-panel,.data-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.data-table{min-width:680px}
+.search-toolbar,.page-heading-row,.section-heading,.toolbar-row{flex-wrap:wrap}
+.form-grid>*{min-width:0}
+.form-control,.search-field input,.form-field input,.form-field textarea{max-width:100%}
+@media(max-width:900px){
+  .container{width:calc(100% - 36px)}
+  .nova-header-inner{gap:12px}
+  .nav-clean{max-height:calc(100dvh - 84px);overflow:auto}
+  .nova-work-content{padding-inline:18px}
+  .dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .container{width:calc(100% - 28px)}
+  .content-panel,.table-panel{padding:15px}
+  .page-heading-row{align-items:flex-start;flex-direction:column}
+  .page-heading-row>.btn,.page-heading-row>button{width:100%}
+  .search-toolbar{display:grid;grid-template-columns:1fr;gap:9px}
+  .search-toolbar>*{width:100%;max-width:none}
+  .form-grid{grid-template-columns:1fr!important}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .nova-work-topbar{padding-inline:12px}
+  .nova-work-content{padding:18px 12px 44px}
+  .nova-footer-main{gap:22px}
+  .nova-announcement{padding-inline:12px;gap:7px;flex-wrap:wrap;justify-content:center;text-align:center}
+}
+@media(max-width:380px){
+  .container{width:calc(100% - 22px)}
+  .stats-grid{grid-template-columns:1fr!important}
+  .nav-register-btn{padding-inline:8px!important;font-size:9px!important}
+  .nova-footer-main{grid-template-columns:1fr!important}
+  .nova-footer-main>div{grid-column:1!important}
+  .nova-work-actions .nova-top-icon{display:none}
+  .content-panel,.table-panel{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.news-card,.btn,.nav-clean a{transition:none!important}}

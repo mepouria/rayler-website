@@ -1,0 +1,27 @@
+{
+  "name": "Rayler - فروشگاه رسمی نرم‌افزارهای گیمینگ",
+  "short_name": "Rayler",
+  "description": "فروشگاه رسمی نرم‌افزارهای Rayler؛ ابزارهای گیمینگ، کامیونیتی گیمرها و Intel.",
+  "dir": "rtl",
+  "lang": "fa",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090b12",
+  "theme_color": "#090b12",
+  "categories": ["shopping", "games", "social"],
+  "icons": [
+    { "src": "/icons/icon-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "فروشگاه", "url": "/products" },
+    { "name": "Intel", "url": "/intel" },
+    { "name": "کامیونیتی", "url": "/community" },
+    { "name": "پنل کاربری", "url": "/account/overview" }
+  ]
+}

@@ -1,0 +1,55 @@
+/* Shared skin for videos embedded in Intel, product descriptions and lessons.
+   The controls are custom DOM controls; no browser/Video.js control bar leaks in. */
+.rayler-inline-player,.rlp-page-video{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;min-width:0;margin:1.5em 0;overflow:hidden;border:1px solid rgba(185,204,225,.13);border-radius:16px;background:#05090e;color:#f2f5f8;box-shadow:0 16px 44px rgba(0,0,0,.22);}
+.rayler-inline-player:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;margin:0;border:0;border-radius:0}
+.rayler-inline-player:fullscreen .rayler-inline-player__video{object-fit:contain}
+.rayler-inline-player:focus-visible{outline:2px solid rgba(200,241,105,.7);outline-offset:3px}
+.rayler-inline-player__video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;object-fit:contain!important;background:#030609!important;cursor:pointer}
+.rayler-inline-player__center-play{position:absolute;z-index:3;left:50%;top:50%;display:grid;place-items:center;width:58px;height:58px;padding:0;border:1px solid rgba(224,247,182,.45);border-radius:50%;background:linear-gradient(145deg,#d8f39a,#a8d74f);color:#17200b;box-shadow:0 14px 36px #0008;transform:translate(-50%,-50%);cursor:pointer}
+.rayler-inline-player__center-play svg{width:22px;height:22px;margin-inline-start:2px}
+.rayler-inline-player__center-play[hidden],.rayler-inline-player__controls[hidden],.rayler-inline-player__ad[hidden],.rayler-inline-player__error[hidden],.rayler-inline-player__buffer[hidden],.rayler-inline-player__icon-button[hidden]{display:none!important}
+.rayler-inline-player__buffer{position:absolute;z-index:4;left:50%;top:50%;padding:9px 13px;border:1px solid #ffffff20;border-radius:9px;background:#05090dd9;color:#d9f5a3;font-size:10px;transform:translate(-50%,-50%)}
+.rayler-inline-player__error{position:absolute;z-index:8;inset:0;display:grid;place-items:center;padding:20px;background:#090e15;color:#e8a4a4;text-align:center;font-size:11px}
+.rayler-inline-player__controls{position:absolute;z-index:5;inset:auto 0 0;padding:22px 12px 9px;background:linear-gradient(180deg,transparent,rgba(2,5,9,.9) 35%,rgba(2,5,9,.97))}
+.rayler-inline-player__timeline-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;margin-bottom:5px}
+.rayler-inline-player__time{min-width:34px;color:#c2ccd5;font-size:9px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;direction:ltr}
+.rayler-inline-player__timeline,.rayler-inline-player__volume{appearance:none;-webkit-appearance:none;height:4px;margin:0;border:0;border-radius:99px;outline:none;background:linear-gradient(to right,#c8f169 0%,#c8f169 var(--progress,0%),rgba(255,255,255,.23) var(--progress,0%),rgba(255,255,255,.23) 100%);cursor:pointer}
+.rayler-inline-player__timeline{width:100%;direction:ltr}
+.rayler-inline-player__timeline:focus-visible,.rayler-inline-player__volume:focus-visible{outline:2px solid rgba(200,241,105,.75);outline-offset:5px}
+.rayler-inline-player__timeline::-webkit-slider-thumb,.rayler-inline-player__volume::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;border:2px solid #e7f7c8;border-radius:50%;background:#a9d94a}
+.rayler-inline-player__timeline::-moz-range-thumb,.rayler-inline-player__volume::-moz-range-thumb{width:8px;height:8px;border:2px solid #e7f7c8;border-radius:50%;background:#a9d94a}
+.rayler-inline-player__toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:31px}
+.rayler-inline-player__toolbar-main,.rayler-inline-player__toolbar-side{display:flex;align-items:center;gap:7px;min-width:0}
+.rayler-inline-player__icon-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:#e5ebf0;cursor:pointer}
+.rayler-inline-player__icon-button:hover{background:#ffffff14;color:#d9f5a3}
+.rayler-inline-player__icon-button svg{width:17px;height:17px}
+.rayler-inline-player__volume{width:62px;direction:ltr;background:linear-gradient(to right,#c8f169 0%,#c8f169 var(--volume,100%),rgba(255,255,255,.23) var(--volume,100%),rgba(255,255,255,.23) 100%)}
+.rayler-inline-player__speed-wrap{position:relative}
+.rayler-inline-player__speed-button{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:29px;padding:0 8px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0b;color:#e5ebf0;font-size:10px;font-weight:850;font-variant-numeric:tabular-nums;cursor:pointer;direction:ltr}
+.rayler-inline-player__speed-menu{position:absolute;z-index:12;right:0;bottom:calc(100% + 8px);display:grid;min-width:78px;max-height:190px;overflow:auto;padding:6px;border:1px solid #ffffff1a;border-radius:10px;background:rgba(10,16,23,.98);box-shadow:0 14px 34px #000b}
+.rayler-inline-player__speed-menu[hidden]{display:none!important}
+.rayler-inline-player__speed-menu button{min-height:28px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:#c9d2db;font-size:10px;cursor:pointer;direction:ltr}
+.rayler-inline-player__speed-menu button:hover,.rayler-inline-player__speed-menu button.selected{background:#c8f16916;color:#e5f6c5}
+.rayler-inline-player__ad{position:absolute;z-index:7;inset:0;display:flex;align-items:center;justify-content:center;background:#030609}
+.rayler-inline-player__ad-badge{position:absolute;z-index:2;top:12px;inset-inline-start:12px;padding:5px 9px;border:1px solid #e6bd8355;border-radius:7px;background:#100e0ad9;color:#e6bd83;font-size:9px;font-weight:900}
+.rayler-inline-player__ad-image{display:block;width:100%;height:100%}
+.rayler-inline-player__ad-image img,.rayler-inline-player__ad-image-standalone{display:block;width:100%;height:100%;object-fit:contain}
+.rayler-inline-player__ad-countdown{position:absolute;top:12px;inset-inline-end:12px;padding:5px 9px;border:1px solid #ffffff26;border-radius:7px;background:#080c12d9;color:#edf1f4;font-size:9px;font-weight:800;direction:ltr}
+.rayler-inline-player__ad-visit{position:absolute;z-index:3;bottom:12px;inset-inline-start:12px;padding:7px 10px;border:1px solid #ffffff2a;border-radius:8px;background:#080c12e8;color:#edf1f4;font-size:10px;text-decoration:none}
+.rayler-inline-player__retry{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 12px;border:1px solid #c8f16950;border-radius:8px;background:#c8f16912;color:#dcf3aa;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.rayler-inline-player__skip-ad{position:absolute;z-index:4;bottom:12px;inset-inline-end:12px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border:1px solid #c8f16980;border-radius:8px;background:#c8f169e8;color:#18200d;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.rayler-inline-player__skip-wait{position:absolute;z-index:3;bottom:12px;inset-inline-end:12px;padding:8px 10px;border:1px solid #ffffff2a;border-radius:8px;background:#080c12e8;color:#d5dce3;font-size:10px}
+@media(max-width:640px){
+  .rayler-inline-player,.rlp-page-video{border-radius:12px}
+  .rayler-inline-player__controls{padding:18px 8px 7px}
+  .rayler-inline-player__timeline-row{gap:6px;margin-bottom:3px}
+  .rayler-inline-player__time{min-width:29px;font-size:8px}
+  .rayler-inline-player__toolbar{gap:4px;min-height:28px}
+  .rayler-inline-player__toolbar-main,.rayler-inline-player__toolbar-side{gap:2px}
+  .rayler-inline-player__icon-button{width:29px;height:29px}
+  .rayler-inline-player__volume{width:42px}
+  .rayler-inline-player__speed-button{min-width:40px;height:27px;padding-inline:6px;font-size:9px}
+  .rayler-inline-player__icon-button.optional-control{display:none}
+}
+@media(max-width:380px){.rayler-inline-player__volume{width:32px}.rayler-inline-player__toolbar-side{gap:0}.rayler-inline-player__icon-button{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.rayler-inline-player *{transition:none!important;animation:none!important}}

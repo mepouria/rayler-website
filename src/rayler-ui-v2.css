@@ -1,0 +1,601 @@
+/* ============================================================================
+   RAYLER UI v2 - foundation overrides (loaded LAST, wins the cascade)
+   ----------------------------------------------------------------------------
+   This layer centralises the cross-cutting UI decisions requested for the
+   redesign so they stay consistent across every page:
+     1. A single z-index scale (modals above EVERYTHING, toasts above modals)
+     2. No outlines anywhere - focus is expressed with a soft lime ring
+     3. One unified search input standard (.app-search / .search-field)
+     4. Liquid-glass utility for cards, buttons and panels
+     5. Mobile performance: the heavy ambient decoration is display:none on
+        small screens instead of animating blurred layers on every frame
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 1. Z-INDEX SCALE                                                     */
+/* ------------------------------------------------------------------ */
+:root {
+  --z-nav: 60;
+  --z-drawer: 70;
+  --z-fab: 80;
+  --z-modal: 200;
+  --z-popover: 300;
+  --z-lightbox: 350;
+  --z-toast: 400;
+  --z-maintenance: 500;
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-bg: rgba(16, 22, 32, 0.55);
+  --glass-bg-strong: rgba(13, 18, 26, 0.78);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --ring-color: rgba(200, 241, 105, 0.55);
+}
+
+.modal-backdrop { z-index: var(--z-modal) !important; }
+.toast-stack, .toast { z-index: var(--z-toast) !important; }
+.lightbox, .media-lightbox { z-index: var(--z-lightbox) !important; }
+.notice-popover, .notification-popover { z-index: var(--z-popover) !important; }
+.app-select-popover { z-index: calc(var(--z-popover) + 1) !important; }
+.maintenance-overlay { z-index: var(--z-maintenance) !important; }
+.chat-window { z-index: calc(var(--z-fab) + 5) !important; }
+.chat-fab { z-index: var(--z-fab) !important; }
+.nova-scrim { z-index: calc(var(--z-drawer) - 1) !important; }
+
+/* The community "new thread" modal escaping under the footer: sticky bars and
+   section layers must never outrank the modal layer. */
+.thread-replies-panel,
+.site-main > *,
+.nova-footer { position: relative; }
+
+/* ------------------------------------------------------------------ */
+/* 2. FOCUS - never outline, always a soft ring                        */
+/* ------------------------------------------------------------------ */
+*,
+*::before,
+*::after { outline: none !important; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(9, 11, 16, 0.9), 0 0 0 4px var(--ring-color) !important;
+  border-radius: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. UNIFIED SEARCH INPUT                                             */
+/* ------------------------------------------------------------------ */
+.app-search,
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px !important;
+  border: 1px solid rgba(190, 205, 225, 0.12) !important;
+  background: rgba(10, 15, 22, 0.72) !important;
+  color: var(--ink, #e8eef7);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.app-search svg,
+.search-field > svg,
+.search-field .search-icon { width: 16px; height: 16px; opacity: .55; flex: none; }
+.app-search input,
+.search-field input,
+.search-field input[type="search"],
+.search-field input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  font-size: 13.5px;
+  /* the magnifier icon is absolutely positioned at the inline-start edge -
+     keep its space reserved or the placeholder slides under the icon */
+  padding: 0 12px !important;
+  padding-inline-start: 38px !important;
+}
+.search-field input::placeholder,
+.app-search input::placeholder { color: rgba(190, 205, 225, 0.42); }
+.app-search:focus-within,
+.search-field:focus-within {
+  border-color: rgba(200, 241, 105, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  background: rgba(12, 18, 27, 0.9) !important;
+}
+/* kill the native search decorations */
+.search-field input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-field input[type="search"] { -webkit-appearance: none; appearance: none; }
+
+/* ------------------------------------------------------------------ */
+/* 4. LIQUID GLASS                                                     */
+/* ------------------------------------------------------------------ */
+.liquid-glass {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015) 38%, rgba(8, 12, 18, 0.20)),
+    var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 18px 40px -22px rgba(0, 0, 0, 0.55);
+}
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 60% at 85% -10%, rgba(200, 241, 105, 0.06), transparent 55%);
+}
+.liquid-glass-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.liquid-glass-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 241, 105, 0.28);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 24px 48px -24px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(200, 241, 105, 0.06);
+}
+
+/* Glass sheen applied to the primary product / game cards */
+.product-editorial-card,
+.game-chip.home-game-chip,
+.plan-card-store,
+.download-latest-panel,
+.cart-summary,
+.license-card,
+.hw-card { backdrop-filter: blur(14px) saturate(140%); }
+
+/* ------------------------------------------------------------------ */
+/* 5. MODAL POLISH                                                     */
+/* ------------------------------------------------------------------ */
+/* remove the incomplete lime hairline at the top-right of every modal */
+.app-modal-head::after,
+.app-modal-card::before { display: none !important; content: none !important; }
+.app-modal-card {
+  border: 1px solid rgba(190, 205, 225, 0.14);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.app-modal-card .app-modal-head {
+  border-bottom: 1px solid rgba(190, 205, 225, 0.09);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. MOBILE PERFORMANCE                                               */
+/* ------------------------------------------------------------------ */
+@media (max-width: 980px), (pointer: coarse) {
+  /* The ambient engine is pure decoration: 6 particles + 3 huge blurred
+     blobs + grain + beam. Removing it on small screens removes most of the
+     compositing work that made the site stutter on phones. */
+  .nova-ambient-engine,
+  .ambient-a, .ambient-b, .ambient-c,
+  .ambient-grain, .ambient-beam { display: none !important; }
+
+  /* Softer page-enter (a filter:blur transition forced repaints) */
+  .site-main > * { filter: none !important; }
+
+  /* Cap blur radii that are trivial on desktop but heavy on mobile GPUs */
+  .content-panel,
+  .modal-backdrop { backdrop-filter: blur(10px); }
+}
+
+/* Respect users who ask for less motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. SMALL SHARED FIXES                                               */
+/* ------------------------------------------------------------------ */
+/* nicer native scrollbar to match the dark theme */
+* { scrollbar-width: thin; scrollbar-color: rgba(190, 205, 225, .18) transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: rgba(190, 205, 225, .16); border-radius: 9px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(190, 205, 225, .3); background-clip: content-box; border: 2px solid transparent; }
+
+/* ------------------------------------------------------------------ */
+/* 8. EDITORIAL POLISH (v3 round)                                      */
+/* ------------------------------------------------------------------ */
+
+/* 8.1 Eyebrows: the sharp dash line next to titles is gone everywhere;
+       the small dot from style.css stays as the only marker. */
+.eyebrow-mark { display: none !important; }
+.eyebrow { gap: 7px; }
+
+/* 8.2 A slightly wider stage: side gutters trimmed, content breathes more. */
+.container { width: min(1460px, calc(100% - 40px)) !important; }
+@media (max-width: 850px) { .container { width: min(100% - 30px, 760px) !important; } }
+@media (max-width: 600px) { .container { width: calc(100% - 24px) !important; } }
+
+/* 8.3 Calendars and pickers live above sticky bars and section layers. */
+.jalali-panel,
+.dual-calendar .jalali-panel { z-index: var(--z-popover) !important; }
+
+/* 8.4b The studio editor canvas stays dark (matches the site theme). */
+.studio-canvas { background: linear-gradient(165deg, #101a28, #0a121c 70%) !important; color: #dbe5f0 !important; border-color: rgba(190, 210, 235, .14) !important; }
+.studio-canvas .tiptap { color: #d7e1ec !important; }
+.studio-canvas .tiptap blockquote { background: rgba(200, 241, 105, .07) !important; color: #d9e8bd !important; }
+.studio-canvas .tiptap code { background: #ffffff10 !important; color: #b7e3a6 !important; }
+.studio-canvas .tiptap th { background: rgba(200, 241, 105, .08) !important; }
+.studio-canvas .tiptap td, .studio-canvas .tiptap th { border-color: rgba(190, 210, 235, .18) !important; }
+
+/* 8.4d Workspace topbar: every action button (bell, language, links) shares
+       the exact same 42px glass tile so the row looks like one family. */
+.nova-work-actions .nova-top-icon {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid rgba(177, 199, 220, .19); border-radius: 13px;
+  background: linear-gradient(145deg, #1b2b3c, #0b131e);
+  color: #c8d6e3; transition: transform .22s, border-color .22s, background .22s, color .22s;
+}
+.nova-work-actions .nova-top-icon:hover {
+  transform: translateY(-2px); border-color: rgba(200, 241, 105, .5);
+  background: linear-gradient(145deg, rgba(200, 241, 105, .13), rgba(117, 207, 225, .09));
+  color: #edffca;
+}
+.nova-work-actions .nova-top-icon svg { width: 17px; height: 17px; stroke-width: 1.9; }
+@media (max-width: 520px) {
+  .nova-work-actions .nova-top-icon { width: 39px; height: 39px; }
+}
+
+/* 8.4e Shared banner-catalog gradients (profile banners + product hero). */
+.bg-banner-aurora  { background: radial-gradient(ellipse at 20% 20%, rgba(169,217,74,.30), transparent 55%), radial-gradient(ellipse at 80% 70%, rgba(88,184,223,.22), transparent 55%), linear-gradient(140deg,#101826,#0a0f18); }
+.bg-banner-ember   { background: radial-gradient(ellipse at 25% 30%, rgba(231,148,90,.32), transparent 55%), linear-gradient(140deg,#1a1410,#0d0a08); }
+.bg-banner-ocean   { background: radial-gradient(ellipse at 30% 25%, rgba(88,184,223,.30), transparent 55%), linear-gradient(140deg,#0c1620,#081018); }
+.bg-banner-violet  { background: radial-gradient(ellipse at 25% 25%, rgba(175,139,250,.30), transparent 55%), linear-gradient(140deg,#151021,#0b0814); }
+.bg-banner-circuit { background: repeating-linear-gradient(90deg, rgba(200,241,105,.05) 0 2px, transparent 2px 20px), linear-gradient(140deg,#0f1620,#090f16); }
+.bg-banner-nebula  { background: radial-gradient(ellipse at 70% 25%, rgba(237,139,201,.25), transparent 55%), linear-gradient(140deg,#120f1e,#0a0912); }
+.bg-banner-prism   { background: conic-gradient(from 210deg at 60% 40%, rgba(200,241,105,.16), rgba(88,184,223,.16), rgba(175,139,250,.16), rgba(237,139,201,.16), rgba(200,241,105,.16)); }
+.bg-banner-midnight{ background: radial-gradient(ellipse at 80% 20%, rgba(120,140,180,.22), transparent 50%), linear-gradient(160deg,#0b0e17,#070910); }
+.bg-banner-phoenix { background: radial-gradient(ellipse at 30% 75%, rgba(240,120,70,.30), transparent 55%), linear-gradient(140deg,#191008,#0d0906); }
+.bg-banner-royal   { background: radial-gradient(ellipse at 50% 0%, rgba(215,168,76,.28), transparent 55%), linear-gradient(160deg,#171207,#0e0b05); }
+
+/* ==================================================================
+   9. RAYLER FINAL PASS — design-system fixes (loaded last, wins)
+   ================================================================== */
+
+/* 9.1 Eyebrow: rebuilt as a clean mono label with a soft chip look. */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 241, 105, .26);
+  background: linear-gradient(120deg, rgba(200, 241, 105, .10), rgba(142, 214, 231, .05));
+  color: #cfe98f !important;
+  font: 800 9px/1.7 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent, #c8f169);
+  box-shadow: 0 0 10px rgba(200, 241, 105, .85);
+  order: 1;
+}
+[dir="rtl"] .eyebrow { letter-spacing: .1em; }
+.modal-head .eyebrow { color: #cbb8f5 !important; border-color: rgba(183, 164, 231, .3); background: rgba(183, 164, 231, .08); }
+.workspace-topbar .eyebrow { border-color: rgba(177, 199, 220, .18); background: rgba(177, 199, 220, .06); }
+
+/* 9.2 Unified input system: one border, one background, one focus ring.
+   Fixes: double-colored borders, visible inner input borders inside icon
+   wrappers, ugly browser focus outlines. */
+.form-control, .search-field input, textarea.form-control,
+.app-input, select.form-control {
+  width: 100%;
+  background: #0b121b !important;
+  border: 1px solid rgba(177, 199, 220, .16) !important;
+  border-radius: 11px;
+  color: #e7edf4 !important;
+  font: inherit;
+  font-size: 12px;
+  padding: 10px 14px;
+  outline: none !important;
+  box-shadow: none;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+  min-height: 0;
+}
+.form-control::placeholder, .app-input::placeholder { color: #63728452; color: #718093; opacity: 1; }
+.form-control:hover, .search-field input:hover, .app-input:hover {
+  border-color: rgba(177, 199, 220, .3) !important;
+}
+.form-control:focus, .search-field input:focus, .app-input:focus,
+.form-control:focus-visible, .search-field input:focus-visible {
+  border-color: rgba(200, 241, 105, .55) !important;
+  box-shadow: 0 0 0 3px rgba(200, 241, 105, .14) !important;
+  background: #0c141f !important;
+}
+.form-control:disabled, .app-input:disabled {
+  opacity: .55; cursor: not-allowed;
+  background: #0a0f16 !important;
+}
+.form-control option { background: #0d1520; color: #e7edf4; }
+/* unified icon-input wrapper: border lives on the wrapper, input is borderless */
+.app-input-wrap {
+  position: relative;
+  display: flex; align-items: center; gap: 9px;
+  background: #0b121b;
+  border: 1px solid rgba(177, 199, 220, .16);
+  border-radius: 11px;
+  padding: 0 12px;
+  transition: border-color .18s, box-shadow .18s;
+  color: #718093;
+}
+.app-input-wrap:hover { border-color: rgba(177, 199, 220, .3); }
+.app-input-wrap:focus-within {
+  border-color: rgba(200, 241, 105, .55);
+  box-shadow: 0 0 0 3px rgba(200, 241, 105, .14);
+}
+.app-input-wrap svg { flex: none; width: 15px; height: 15px; }
+.app-input-wrap input, .app-input-wrap textarea, .app-input-wrap select {
+  flex: 1; min-width: 0;
+  background: transparent !important;
+  border: 0 !important; box-shadow: none !important;
+  color: #e7edf4;
+  font: inherit; font-size: 12px;
+  padding: 10px 0 !important;
+  outline: none !important;
+}
+.app-input-wrap:focus-within input, .app-input-wrap:focus-within textarea { background: transparent !important; }
+/* file inputs keep the neutral look */
+input[type="file"].form-control { padding: 8px !important; }
+/* date/time native controls on dark */
+.form-control::-webkit-calendar-picker-indicator { filter: invert(.75); cursor: pointer; }
+
+/* 9.3 Data tables: aligned cells + responsive card mode.
+   Rows carry td[data-label] so mobile can stack them into cards. */
+.table-panel { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.data-table th, .data-table td {
+  vertical-align: middle;
+  text-align: start;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+.data-table th:first-child, .data-table td:first-child { border-start-start-radius: 12px; border-end-start-radius: 12px; }
+.data-table th:last-child, .data-table td:last-child { border-start-end-radius: 12px; border-end-end-radius: 12px; }
+.data-table tbody tr td .btn, .data-table tbody tr td .icon-button {
+  vertical-align: middle;
+}
+.data-table td .cell-actions { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 780px) {
+  .table-panel.responsive-cards .data-table thead { display: none; }
+  .table-panel.responsive-cards .data-table,
+  .table-panel.responsive-cards .data-table tbody,
+  .table-panel.responsive-cards .data-table tr,
+  .table-panel.responsive-cards .data-table td { display: block; width: 100%; }
+  .table-panel.responsive-cards .data-table tr {
+    margin-bottom: 12px;
+    border: 1px solid rgba(177, 199, 220, .12);
+    border-radius: 14px;
+    background: rgba(13, 20, 29, .65);
+    overflow: hidden;
+  }
+  .table-panel.responsive-cards .data-table td {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    white-space: normal; text-align: end;
+    border-bottom: 1px solid rgba(177, 199, 220, .07);
+    padding: 10px 14px;
+  }
+  .table-panel.responsive-cards .data-table td:last-child { border-bottom: 0; }
+  .table-panel.responsive-cards .data-table td::before {
+    content: attr(data-label);
+    flex: none;
+    color: #7f8fa1; font-size: 9px; font-weight: 800; letter-spacing: .06em;
+    text-align: start;
+  }
+  .table-panel.responsive-cards .data-table td[data-label=""]::before,
+  .table-panel.responsive-cards .data-table td:not([data-label])::before { content: none; }
+}
+
+/* 9.4 Skeleton shimmer utilities for inline list loading. */
+.rl-skeleton {
+  position: relative; overflow: hidden;
+  background: rgba(177, 199, 220, .07);
+  border-radius: 12px;
+}
+.rl-skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(177, 199, 220, .10), transparent);
+  transform: translateX(-100%);
+  animation: rl-skel 1.5s infinite;
+}
+@keyframes rl-skel { to { transform: translateX(100%); } }
+
+/* 9.5 Buttons: standardized inline loading + press feedback. */
+.btn { position: relative; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn .rl-inline-loader { margin-inline-start: 7px; }
+
+/* 9.6 XP toast (tiny, salted, auto-dismiss). */
+.rl-xp-toast {
+  position: fixed; bottom: 22px; inset-inline-start: 22px; z-index: var(--z-toast, 400);
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 241, 105, .35);
+  background: linear-gradient(120deg, rgba(16, 24, 15, .96), rgba(10, 16, 24, .96));
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .5), 0 0 22px rgba(200, 241, 105, .1);
+  color: #e9f7c8; font-size: 11px; font-weight: 700;
+  animation: rl-xp-in .3s cubic-bezier(.2, .9, .3, 1.2);
+  pointer-events: none;
+  max-width: min(86vw, 340px);
+}
+.rl-xp-toast.rl-xp-leave { animation: rl-xp-out .3s forwards; }
+.rl-xp-toast b { color: #c8f169; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rl-xp-toast svg { color: #c8f169; }
+@keyframes rl-xp-in { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes rl-xp-out { to { opacity: 0; transform: translateY(10px) scale(.96); } }
+@media (max-width: 640px) { .rl-xp-toast { bottom: 14px; inset-inline-start: 14px; padding: 8px 13px; font-size: 10px; } }
+
+/* 9.7 Ad placements. */
+.rl-ad-topbar {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 36px; padding: 6px 16px;
+  background: linear-gradient(90deg, rgba(200, 241, 105, .10), rgba(142, 214, 231, .08), rgba(200, 241, 105, .10));
+  border-bottom: 1px solid rgba(200, 241, 105, .16);
+  color: #d9e8b1; font-size: 11px; text-align: center;
+}
+.rl-ad-topbar a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(200, 241, 105, .14); border: 1px solid rgba(200, 241, 105, .4);
+  color: #dff6a8; font-weight: 800; font-size: 10px; text-decoration: none;
+  transition: background .18s, transform .18s;
+}
+.rl-ad-topbar a:hover { background: rgba(200, 241, 105, .26); transform: translateY(-1px); }
+.rl-ad-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(231, 189, 122, .13); border: 1px solid rgba(231, 189, 122, .4);
+  color: #e7bd7a; font-size: 8.5px; font-weight: 900; letter-spacing: .08em;
+}
+.rl-ad-box {
+  position: relative; display: block; overflow: hidden;
+  border-radius: 18px; text-decoration: none;
+  border: 1px solid rgba(177, 199, 220, .13);
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+}
+.rl-ad-box:hover { transform: translateY(-3px); border-color: rgba(200, 241, 105, .45); box-shadow: 0 18px 42px rgba(0, 0, 0, .4); }
+.rl-ad-box .rl-ad-badge { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2; backdrop-filter: blur(6px); background: rgba(10, 14, 20, .6); }
+.rl-ad-box img { display: block; width: 100%; aspect-ratio: 16/7; object-fit: cover; }
+.rl-ad-box .rl-ad-box-caption {
+  padding: 10px 14px 12px; color: #aebcc9; font-size: 10.5px; line-height: 1.8;
+  background: linear-gradient(160deg, #101823, #0a111a);
+}
+.rl-ad-box.rl-ad-variant-2 { border-radius: 12px; }
+.rl-ad-box.rl-ad-variant-2 img { aspect-ratio: 21/9; filter: saturate(1.15); }
+.rl-ad-box.rl-ad-variant-3 { border-style: dashed; border-color: rgba(200, 241, 105, .3); background: rgba(200, 241, 105, .04); }
+.rl-ad-box.rl-ad-variant-4 { border-radius: 26px; }
+.rl-ad-box.rl-ad-variant-4 img { aspect-ratio: 4/3; }
+
+/* 9.8 Notification center + wallet list rows. */
+.rl-notification-row { display: flex; gap: 12px; padding: 14px; border-radius: 14px; border: 1px solid rgba(177, 199, 220, .1); background: rgba(13, 20, 29, .55); transition: border-color .18s, background .18s; }
+.rl-notification-row:hover { border-color: rgba(200, 241, 105, .3); background: rgba(200, 241, 105, .04); }
+.rl-notification-row.is-unread { border-color: rgba(231, 189, 122, .35); background: rgba(231, 189, 122, .05); }
+
+/* 9.9 Banner picker selected state (outline was killed by the global reset). */
+.banner-pick.selected, .swatch-pick.selected {
+  outline: none !important;
+  border-color: #c8f169 !important;
+  box-shadow: 0 0 0 3px rgba(200, 241, 105, .22), 0 0 22px rgba(200, 241, 105, .18) !important;
+}
+
+/* 9.10 Misc responsive safety: prevent tiny-text inputs on iOS zoom. */
+@media (max-width: 760px) {
+  .form-control, .app-input, .app-input-wrap input { font-size: 16px !important; }
+  .modal-backdrop { padding: 12px; }
+  .app-modal-card { max-height: calc(100dvh - 24px); }
+}
+
+/* ==================================================================
+   UNIFIED FORM CONTROLS (2026-11)
+   - inputs are frameless: the wrapper (.app-input-wrap / .search-field)
+     owns the border, so there is never a double frame around the icon
+   - native outlines are replaced with a soft lime focus ring
+   ================================================================== */
+input, textarea, select, button { outline: none !important; }
+input:focus, textarea:focus, select:focus { outline: none !important; }
+
+.form-control, .auth-field input, .auth-password input, .app-input {
+  border: 1px solid transparent !important;
+  background: linear-gradient(145deg, #101722, #0b1119) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .055) !important;
+  transition: border-color .18s, box-shadow .18s, background .18s !important;
+}
+.form-control:hover, .auth-field input:hover, .auth-password input:hover, .app-input:hover {
+  box-shadow: inset 0 0 0 1px rgba(177, 199, 220, .18) !important;
+}
+.form-control:focus, .auth-field input:focus, .auth-password input:focus, .app-input:focus {
+  border-color: rgba(200, 241, 105, .38) !important;
+  box-shadow: inset 0 0 0 1px rgba(200, 241, 105, .42), 0 0 0 3px rgba(200, 241, 105, .08) !important;
+}
+.form-control::placeholder { color: #6d7b8f !important; opacity: 1 !important; }
+textarea.form-control { line-height: 1.9 !important; }
+select.form-control { cursor: pointer !important; }
+
+/* inside an icon wrapper: the wrapper is the frame - the input is invisible */
+.app-input-wrap .form-control, .app-input-wrap input, .app-input-wrap textarea, .app-input-wrap select,
+.search-field .form-control, .search-field input {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  min-height: 38px;
+}
+.app-input-wrap .form-control:focus, .app-input-wrap input:focus, .app-input-wrap textarea:focus,
+.search-field .form-control:focus, .search-field input:focus {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.app-input-wrap { transition: border-color .18s, box-shadow .18s; }
+.app-input-wrap:focus-within, .search-field:focus-within {
+  border-color: rgba(200, 241, 105, .5) !important;
+  box-shadow: 0 0 0 1px rgba(200, 241, 105, .28), 0 0 0 4px rgba(200, 241, 105, .07) !important;
+}
+
+/* file inputs keep a comfortable padding */
+input[type="file"].form-control { padding: 8px !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05) !important; }
+
+/* ---------- refined eyebrow chip (2026-11) ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 12px;border:1px solid rgba(200,241,105,.2);border-radius:999px;
+  background:rgba(200,241,105,.055);color:#c8f169;
+  font:850 9px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;
+}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#c8f169;box-shadow:0 0 10px rgba(200,241,105,.6)}
+
+
+/* 10.0 Unified single-surface inputs: wrappers own the frame, fields do not. */
+.form-control, .auth-field input, .auth-password input, .app-input {
+  border: 1px solid rgba(166, 184, 204, .13) !important;
+  box-shadow: none !important;
+  background: #0c131d !important;
+  outline: none !important;
+}
+.form-control:hover, .auth-field input:hover, .auth-password input:hover, .app-input:hover {
+  border-color: rgba(166, 184, 204, .22) !important;
+  box-shadow: none !important;
+}
+.form-control:focus, .auth-field input:focus, .auth-password input:focus, .app-input:focus {
+  border-color: rgba(200, 241, 105, .55) !important;
+  box-shadow: 0 0 0 3px rgba(200, 241, 105, .075) !important;
+}
+.app-input-wrap .form-control, .app-input-wrap input, .app-input-wrap textarea, .app-input-wrap select,
+.search-field .form-control, .search-field input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  min-height: 38px;
+}
+.app-input-wrap:focus-within, .search-field:focus-within {
+  border-color: rgba(200, 241, 105, .48) !important;
+  box-shadow: 0 0 0 2px rgba(200, 241, 105, .09) !important;
+}
+.form-control:focus-visible, .app-input:focus-visible, .auth-field input:focus-visible,
+.auth-password input:focus-visible, .app-input-wrap:focus-within, .search-field:focus-within {
+  outline: none !important;
+}
+input[type="file"].form-control { border: 1px solid rgba(166, 184, 204, .16) !important; box-shadow: none !important; }
+@media (max-width: 760px) {
+  .form-control, .app-input, .auth-field input, .auth-password input { font-size: 16px !important; }
+}
